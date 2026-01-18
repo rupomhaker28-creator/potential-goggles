@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RX BD SHOP - আপনার বিশ্বস্ত অনলাইন দোকান</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background-color: #f8f9fa; }
+        header { background-color: #000; color: #ffcc00; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        header h2 { margin: 0; letter-spacing: 2px; font-size: 24px; }
+        .banner { background: linear-gradient(45deg, #ff5722, #ffcc00); color: white; padding: 30px 10px; text-align: center; margin-bottom: 20px; }
+        .container { display: flex; flex-wrap: wrap; justify-content: center; padding: 10px; }
+        .product-card { background: white; width: 45%; margin: 5px; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; border: 1px solid #ddd; }
+        .product-card img { width: 100%; height: 140px; object-fit: cover; }
+        .product-card h3 { font-size: 15px; margin: 10px 0; color: #333; }
+        .product-card p { color: #e91e63; font-weight: bold; margin-bottom: 10px; }
+        .buy-btn { background-color: #000; color: #ffcc00; border: none; padding: 12px; width: 100%; cursor: pointer; font-weight: bold; text-transform: uppercase; }
+        #orderModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); z-index: 200; justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 25px; border-radius: 15px; width: 85%; max-width: 400px; }
+        .modal-content input, .modal-content textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .confirm-btn { background-color: #25D366; color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        .close-btn { background-color: #dc3545; color: white; border: none; padding: 10px; width: 100%; border-radius: 8px; margin-top: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header><h2>RX BD SHOP</h2></header>
+
+    <div class="banner">
+        <h2>স্বাগতম RX BD SHOP-এ</h2>
+        <p>সেরা পণ্য, সঠিক দাম!</p>
+    </div>
+
+    <div class="container">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500">
+            <h3>প্রিমিয়াম ওয়াচ</h3>
+            <p>৳ ২,৫০০</p>
+            <button class="buy-btn" onclick="openModal('প্রিমিয়াম ওয়াচ', '২৫০০')">অর্ডার করুন</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500">
+            <h3>গেমিং হেডফোন</h3>
+            <p>৳ ১,৮০০</p>
+            <button class="buy-btn" onclick="openModal('গেমিং হেডফোন', '১৮০০')">অর্ডার করুন</button>
+        </div>
+    </div>
+
+    <div id="orderModal">
+        <div class="modal-content">
+            <h3 id="productTitle">অর্ডার ফর্ম</h3>
+            <input type="text" id="name" placeholder="আপনার নাম">
+            <input type="text" id="phone" placeholder="মোবাইল নম্বর">
+            <textarea id="address" rows="3" placeholder="পূর্ণ ঠিকানা"></textarea>
+            <button class="confirm-btn" onclick="sendToWhatsApp()">WhatsApp এ অর্ডার দিন</button>
+            <button class="close-btn" onclick="closeModal()">বাতিল করুন</button>
+        </div>
+    </div>
+
+    <script>
+        let currentProduct = "";
+        let currentPrice = "";
+
+        function openModal(name, price) {
+            currentProduct = name;
+            currentPrice = price;
+            document.getElementById('productTitle').innerText = "অর্ডার: " + name;
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        function sendToWhatsApp() {
+            let name = document.getElementById('name').value;
+            let phone = document.getElementById('phone').value;
+            let address = document.getElementById('address').value;
+            let myNumber = "8801973985034"; // আপনার হোয়াটসঅ্যাপ নম্বর
+
+            if(name === "" || phone === "" || address === "") {
+                alert("দয়া করে সব তথ্য পূরণ করুন");
+                return;
+            }
+
+            let message = "নতুন অর্ডার - RX BD SHOP\n\n" +
+                          "পণ্য: " + currentProduct + "\n" +
+                          "দাম: " + currentPrice + " টাকা\n" +
+                          "------------------\n" +
+                          "ক্রেতার নাম: " + name + "\n" +
+                          "মোবাইল: " + phone + "\n" +
+                          "ঠিকানা: " + address;
+
+            let whatsappUrl = "https://wa.me/" + myNumber + "?text=" + encodeURIComponent(message);
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
